@@ -1,6 +1,17 @@
-import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../contexts/AuthContext";
 
 function Navbar() {
+
+    const navegate = useNavigate()
+    const {handleLogout} = useContext(AuthContext)
+
+    function sair(){
+        handleLogout()
+        navegate('/')
+    }
+
     return(
         <>
         <div className="w-full flex justify-center py-4 bg-indigo-900 text-white font-bold">
@@ -11,7 +22,7 @@ function Navbar() {
                     Temas
                     Cadastrar tema
                     Perfil
-                    <Link to="/login">Sair</Link>
+                    <Link to="" onClick={sair} className="hover:underline">Sair</Link>
                     
                 </div>
             </div>
