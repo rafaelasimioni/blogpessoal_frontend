@@ -2,6 +2,7 @@ import { createContext, useState, type ReactNode } from "react";
 import type UsuarioLogin from "../models/UsuarioLogin";
 import { login } from "../services/Service";
 
+
 interface AuthContextProps {
   usuario: UsuarioLogin;
   handleLogout(): void;
@@ -13,6 +14,7 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext({} as AuthContextProps);
 
 export function AuthProvider({ children }: AuthProviderProps) {
@@ -33,6 +35,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     try {
       await login(`usuarios/logar`, usuarioLogin, setUsuario);
       alert("Login feito com sucesso!");
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       alert("Erro ao logar");
     }

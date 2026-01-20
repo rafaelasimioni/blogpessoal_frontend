@@ -1,9 +1,8 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import type Usuario from "../../models/Usuario";
-
+import { cadastrarUsuario } from "../../services/Service";
 import { ClipLoader } from "react-spinners";
-import { cadastroUsuario } from "../../services/Service";
 
 function Cadastro() {
   const navigate = useNavigate();
@@ -49,8 +48,9 @@ function Cadastro() {
           setIsLoading(true)
 
           try{
-            await cadastroUsuario(`usuarios/cadastrar`, usuario, setUsuario)
+            await cadastrarUsuario(`usuarios/cadastrar`, usuario, setUsuario)
             alert('Usuario cadastrado com sucesso!')
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
           }catch(error){
              alert('Erro ao cadastrar usuario')
           }
